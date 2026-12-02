@@ -1,0 +1,39 @@
+장안대학교 컴퓨터공학과 1학년 B반 3조
+프로젝트명: HumbleNutri · 환자 맞춤 건강식 관리 시스템
+제출일: 2026-12-02
+
+HumbleNutri final submission package report (2026-12-02)
+
+Package source
+- Integrated from the current development workspace because it contains domestic-food cache,
+  Korean recommendation, patient/history, login/account, administrator, PDF, and their tests.
+- Earlier desktop copies were inspected. Most lack the account/admin/PDF modules; portable copies
+  are runtime environments, not source-of-truth project copies.
+
+Public-data verification
+- 2026-12-02 actual calls: MFDS recipe, MFDS nutrition, RDA list, and RDA nutrition detail succeeded.
+- Cached normalized records: 2,189. Unique complete-nutrition recommendation candidates: 541.
+  The 605 role assignments count a candidate once for every compatible meal role.
+- The submission includes four configured API credentials in .streamlit\secrets.toml for the quick
+  connection check and incremental refresh. Credentials are not printed in application logs.
+
+Recommendation verification
+- Synthetic default and combined-restriction profiles: 6 domestic Korean daily bundles / 66 foods;
+  no nutrition-limit violations.
+- Egg-allergy profile: 4 domestic Korean daily bundles / 44 foods; no violations.
+- Milk+wheat allergy can fall back to explicitly labeled built-in recipes when the verified domestic
+  candidate set is insufficient. No nutrient values are fabricated.
+- Meal balancing only reassigns existing foods across identical meal roles; it preserves daily totals.
+
+Automated verification
+- Current development full suite: 93 passed, 0 failed.
+- Separate clean Python 3.11 virtual environment core suite: 60 passed, 0 failed.
+- Excel content and weekly values, account authorization, patient isolation, history, allergy filtering,
+  replacement revalidation, PDF reporting, and cache/API-failure behavior are covered by tests.
+
+Known limits
+- This package is a localhost research/demo application, not a clinical decision service.
+- The included general-user and administrator demonstration accounts are created in the local database
+  on first run; existing local accounts are preserved.
+- The offline cache works when a live refresh is unavailable. Dataset redistribution/use restrictions
+  must be checked before public release.

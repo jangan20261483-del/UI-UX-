@@ -1,0 +1,4 @@
+# Optional offline build tool; the website uses the generated JSON only.
+ctranslate2==4.6.0
+sentencepiece==0.2.1
+setuptools>=77.0.3,<81
